@@ -8,9 +8,24 @@ on:
       head_sha:
         required: true
         type: string
+
+permissions:
+  statuses: write
+
 jobs:
-  staging_deploy:
-    name: Staging deploy
+  staging_pr_deploy:
+    name: Deploy to staging
     runs-on: ubuntu-latest
     steps:
       - run: sleep 20
+      - name: Create the required commit status on the pull request head commit
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" \
+            --method POST \
+            --field "state=${{ job.status == 'success' && 'success' || 'failure' }}" \
+            --field "context=Staging deploy" \
+            > /dev/null
