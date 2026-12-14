@@ -5,4 +5,4 @@ This file is there just to test if the automatic merging works as intended. I'll
 
 Added some changes in the first PR.
 
-Update #1 - this should pass without merge conflicts.
+Update 2 - merge conflicts, should ping the creator of PR.
