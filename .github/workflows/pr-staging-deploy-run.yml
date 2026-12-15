@@ -17,7 +17,7 @@ jobs:
     name: Deploy to staging
     runs-on: ubuntu-latest
     steps:
-      - run: sleep 20
+      - run: sleep 30
       - name: Create the required commit status on the pull request head commit
         if: ${{ !cancelled() }}
         env:
